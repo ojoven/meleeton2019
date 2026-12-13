@@ -72,8 +72,8 @@ The script sends only the files that the page uses (`index.html`, `.htaccess`, `
 - Server: `secondary` (51.38.49.66), the same server as the other themelee.org subdomains. The script uses the SSH host alias `secondary`.
 - Folder: `/var/www/html/Meleeton2019`
 - Apache: `/etc/apache2/sites-available/Meleeton2019.conf`
-- DNS: themelee.org is at DonDominio. `meleeton2019` needs an A record to `51.38.49.66`.
-- HTTPS: when the DNS record resolves, run `sudo certbot --apache -d meleeton2019.themelee.org` on the server. It creates the certificate and the redirect from HTTP to HTTPS.
+- DNS: themelee.org is at DonDominio. A wildcard A record, `*.themelee.org`, points to `51.38.49.66`.
+- HTTPS: a Let's Encrypt certificate, made with `sudo certbot --apache -d meleeton2019.themelee.org`. Certbot also added the redirect from HTTP to HTTPS (`Meleeton2019-le-ssl.conf`) and renews the certificate automatically.
 
 To publish somewhere else, set `DEPLOY_TARGET`, for example `DEPLOY_TARGET=user@host:/var/www/meleeton/ ./deploy.sh`.
 
